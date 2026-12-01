@@ -1,0 +1,17 @@
+CREATE ROLE MANAGER_ROLE;
+
+GRANT CREATE SESSION, CREATE USER, ALTER USER, GRANT ANY PRIVILEGE
+   TO MANAGER_ROLE;
+GRANT SELECT ON SYS.V_$SESSION TO MANAGER_ROLE;
+
+CREATE USER MANAGER_USER IDENTIFIED BY "Manager#123";
+GRANT MANAGER_ROLE TO MANAGER_USER;
+
+SELECT grantee, privilege, admin_option FROM dba_sys_privs
+WHERE grantee = 'MANAGER_ROLE' ORDER BY privilege;
+
+SELECT grantee, owner, table_name, privilege FROM dba_tab_privs
+WHERE grantee = 'MANAGER_ROLE';
+
+SELECT grantee, granted_role FROM dba_role_privs
+WHERE grantee = 'MANAGER_USER';

@@ -1,0 +1,11 @@
+GRANT SELECT ON Branches         TO USER2 WITH GRANT OPTION;
+GRANT SELECT ON Customers        TO USER2;
+GRANT SELECT ON Transactions     TO USER2;
+GRANT SELECT ON Transactions_LOG TO USER2;
+GRANT INSERT, UPDATE ON Transactions TO USER2;
+GRANT UPDATE ON Branches         TO USER2;
+GRANT EXECUTE ON REGISTER_TRANSACTION TO USER2;
+
+SELECT grantee, table_name, privilege, grantable
+FROM USER_TAB_PRIVS_MADE
+ORDER BY table_name, privilege;
